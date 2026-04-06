@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LINE｜始終陪伴在你身旁。</title>
+<style>
+    /* 全局樣式，使用專業字體 (對齊官網截圖) */
+    body, html {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        font-family: "Helvetica Neue", Helvetica, Arial, "PingFang TC", "Heiti TC", "Microsoft JhengHei", sans-serif;
+        overflow: hidden;
+        background-color: #f2e9e1; /* 使用接近照片的米色底，防止閃白 */
+    }
+
+    /* --- 導覽列：純白簡約 (對齊截圖) --- */
+    header {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        height: 64px;
+        background: white;
+        display: flex;
+        align-items: center;
+        padding: 0 40px;
+        box-sizing: border-box;
+        z-index: 100;
+        box-shadow: 0 1px 0 rgba(0,0,0,0.05);
+    }
+
+    .line-logo {
+        font-size: 24px;
+        font-weight: 900;
+        color: black;
+        text-decoration: none;
+        letter-spacing: -1px;
+    }
+
+    .nav-links {
+        display: flex;
+        margin-left: auto;
+        gap: 40px;
+    }
+
+    .nav-item {
+        color: #000;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: bold;
+        position: relative;
+        padding: 20px 0;
+    }
+
+    /* 截圖中的綠色底線效果 */
+    .nav-item.active::after {
+        content: "";
+        position: absolute;
+        bottom: 15px;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: #00B900;
+    }
+
+    /* 背景容器 */
+    .hero-container {
+        position: relative;
+        width: 100%;
+        height: 100vh;
+    }
+
+    /* === 核心動畫部分 === */
+    .bg-slice {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-size: cover;
+        background-position: center;
+        opacity: 0; /* 預設隱藏 */
+        /* 同時執行：淡入淡出(12s) 與 慢慢縮小(12s) */
+        animation: crossFade 12s infinite ease-in-out, zoomDown 12s infinite linear;
+    }
+
+    /* 確保你的圖片檔案 mv01_w1920.jpg 與 mv02_w1920.jpg 放在與此 HTML 檔案同一個資料夾內 */
+    .bg1 {
+        background-image: url('mv01_w1920.jpg');
+    }
+
+    .bg2 {
+        background-image: url('mv02_w1920.jpg');
+        /* 12秒循環的一半，實現完美的 A 出 B 進 */
+        animation-delay: -6s; 
+    }
+
+    /* 動態定義1：無縫曡化 (Cross-fade) 
+       確保在 0%~50% A 出時，B 正好在 50%~100% 進。
+       中間重疊時間，opacity 總和大於100% */
+    @keyframes crossFade {
+        0% { opacity: 0; }
+        10% { opacity: 1; } /* 淡入 */
+        50% { opacity: 1; } /* 停留開始 */
+        60% { opacity: 0; } /* 淡出開始 */
+        100% { opacity: 0; }
+    }
+
+    /* 動態定義2：慢慢縮小 (Zoom Down) */
+    @keyframes zoomDown {
+        0% { transform: scale(1.1); }
+        100% { transform: scale(1); }
+    }
+
+    /* --- 文字內容：直接浮在背景上 (白色粗體) --- */
+    .hero-content {
+        position: absolute;
+        left: 8%;
+        top: 50%;
+        transform: translateY(-50%);
+        color: white;
+        z-index: 10;
+        text-shadow: 0 2px 10px rgba(0,0,0,0.3); /* 加大文字陰影以提升可讀性 */
+    }
+
+    .hero-content h1 {
+        font-size: 110px; /* 大標題 */
+        margin: 0;
+        font-weight: 800;
+        letter-spacing: -2px;
+    }
+
+    .hero-content p {
+        font-size: 32px;
+        margin: 5px 0 40px 0;
+        font-weight: 400;
+    }
+
+    /* === 下載 ICON 按鈕組 (關鍵修正：完美還原 P1 效果) === */
+    .download-section {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .download-label {
+        font-size: 16px;
+        color: white;
+        display: flex;
+        align-items: center;
+        gap: 8px; /* 文字與 LINE 氣泡的間距 */
+        font-weight: bold;
+    }
+
+    .btn-group {
+        display: flex;
+        gap: 12px; /* 按鈕間距 */
+    }
+
+    /* 修正核心：將橢圓形(30px) 改為 方圓形(8px)
+       框線改為細且帶透明度，以還原 P1 的高級感 */
+    .icon-btn {
+        width: 48px;
+        height: 48px;
+        border: 1px solid rgba(255, 255, 255, 0.6); /* 細邊框 */
+        border-radius: 8px; /* 修正：P1 方圓圓角 */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        background: transparent;
+        transition: 0.3s;
+    }
+
+    .icon-btn:hover {
+        background: rgba(255, 255, 255, 0.1); /* 懸停效果 */
+        border-color: white;
+    }
+
+    /* 按鈕內的 SVG 圖示大小一致 */
+    .icon-btn svg {
+        width: 24px;
+        height: 24px;
+        fill: white;
+    }
+
+    /* --- 惡作劇彈出視窗 (保留並優化細節) --- */
+    .popup {
+        position: fixed;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: rgba(0,0,0,0.85); /* 加深背景遮罩 */
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+        backdrop-filter: blur(5px); /* 背景磨砂玻璃效果 */
+    }
+
+    .popup-box {
+        background: white;
+        padding: 50px;
+        border-radius: 20px;
+        text-align: center;
+        color: #333;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .popup-box h2 {
+        font-size: 32px;
+        margin-top: 0;
+    }
+
+    .popup-box p {
+        font-size: 18px;
+        margin: 20px 0 30px;
+        line-height: 1.6;
+    }
+
+    .popup-box button {
+        margin-top: 20px;
+        padding: 12px 30px;
+        background: #00B900; /* LINE 綠 */
+        color: white;
+        border: none;
+        border-radius: 25px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background-color 0.3s;
+    }
+
+    .popup-box button:hover {
+        background-color: #009e00;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <a href="#" class="line-logo">LINE</a>
+    <div class="nav-links">
+        <a href="#" class="nav-item active">Life on LINE</a>
+        <a href="#" class="nav-item">通訊軟體</a>
+        <a href="#" class="nav-item">服務總覽</a>
+    </div>
+</header>
+
+<div class="hero-container">
+    <div class="bg-slice bg1"></div>
+    <div class="bg-slice bg2"></div>
+
+    <div class="hero-content">
+        <h1>Life on LINE</h1>
+        <p>LINE始終陪伴在你身旁。</p>
+
+        <div class="download-section">
+            <div class="download-label">
+                <svg width="20" height="20" viewBox="0 0 24 24"><path d="M24 10.3c0-5.2-5.4-9.4-12-9.4S0 5.1 0 10.3c0 4.7 4.3 8.6 10.1 9.3l-.6 2.3c-.1.3 0 .6.2.8.1.1.3.2.5.2.1 0 .2 0 .3-.1l3.6-2.1c5.9-.6 9.9-4.4 9.9-9.1z" fill="white"/></svg>
+                <span>下載</span>
+            </div>
+            <div class="btn-group">
+                <div class="icon-btn" onclick="trap()">
+                    <svg viewBox="0 0 24 24"><path d="M17.05 20.28c-.98.95-2.05 1.72-3.32 1.72-1.25 0-1.63-.76-3.15-.76-1.54 0-1.98.74-3.13.76-1.24.03-2.45-.88-3.47-1.85-2.08-1.99-3.2-5.18-3.2-8.31 0-4.88 2.84-7.46 5.56-7.46 1.45 0 2.53.86 3.42.86.87 0 2.12-.92 3.73-.92 1.6 0 4.14.77 5.37 2.65-2.58 1.42-2.16 4.88.37 6.04-1.02 2.38-2.2 4.31-3.18 5.27zm-3.45-15.65c.74-.91 1.23-2.17 1.1-3.43-1.07.05-2.38.73-3.15 1.63-.69.8-1.3 2.05-1.13 3.27 1.2.1 2.43-.57 3.18-1.47z"/></svg>
+                </div>
+                <div class="icon-btn" onclick="trap()">
+                    <svg viewBox="0 0 24 24"><path d="M19 12l-14 8V4l14 8zm-11.8 4.3l7.5-4.3-7.5-4.3v8.6z"/></svg>
+                </div>
+                <div class="icon-btn" onclick="trap()">
+                    <svg viewBox="0 0 24 24"><path d="M21 2H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h7l-2 3v1h8v-1l-2-3h7c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H3V4h18v12z"/></svg>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="popup" id="popup">
+    <div class="popup-box">
+        <h2>😈 中計啦～</h2>
+        <p>這只是作業啦！沒有病毒～被嚇到了嗎？(≧▽≦)</p>
+        <button onclick="closePopup()">關閉此視窗</button>
+    </div>
+</div>
+
+<script>
+    // 顯示彈窗
+    function trap() {
+        document.getElementById("popup").style.display = "flex";
+        // 阻止頁面捲動
+        document.body.style.overflow = "hidden";
+    }
+
+    // 關閉彈窗
+    function closePopup() {
+        document.getElementById("popup").style.display = "none";
+        // 恢復頁面捲動
+        document.body.style.overflow = "auto";
+    }
+</script>
+
+</body>
+</html>
